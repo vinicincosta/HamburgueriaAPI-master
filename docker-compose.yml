@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      # O compose lê o arquivo .env desta pasta. Sem JWT_SECRET_KEY, ele para com a mensagem abaixo.
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Defina JWT_SECRET_KEY no arquivo .env (veja .env.example)}
+      # Padrão: SQLite na pasta ./dados do seu PC. Para Postgres, defina DATABASE_URL no .env.
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/BancoRoyal.db}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    volumes:
+      # ./dados (pasta do projeto) <-> /data (dentro do container). O banco fica no seu PC.
+      - ./dados:/data
+    restart: unless-stopped

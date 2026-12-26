@@ -1,0 +1,10 @@
+.git
+.idea
+.venv
+__pycache__
+*.pyc
+*.sqlite3
+*.db
+dados
+.env
+README.md
