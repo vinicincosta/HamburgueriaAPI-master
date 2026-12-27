@@ -75,9 +75,9 @@ Padrão: SQLite (`BancoRoyal.db` na pasta do projeto). Para outro banco, defina 
 | Papel | Pode |
 |---|---|
 | **Público (sem token)** | `POST /login`, `POST /usuarios` (cadastro de cliente, sempre com papel `cliente`), `GET /lanches`, `GET /bebidas`, `GET /get_lanche_id/<id>`, `GET /get_bebida_id/<id>` |
-| **cliente** | `POST /pedidos` |
-| **garcom** | `POST /pedidos`, `GET /pedidos`, `PUT /pedidos/mesa`, `PUT /pedidos/<id>`, `PUT /pedido/status/<id>`, `POST /vendas` |
-| **cozinha** | `GET /pedidos`, `PUT /pedidos/<id>`, `PUT /pedido/status/<id>`, `POST /vendas`, `GET /vendas/receitas`, `GET /lanche_receita/<id>` |
+| **cliente** | `POST /pedidos`, `POST /vendas`, `GET /lanche_receita/<id>` |
+| **garcom** | `POST /pedidos`, `GET /pedidos`, `PUT /pedidos/mesa`, `PUT /pedidos/<id>`, `PUT /pedido/status/<id>`, `POST /vendas`, `GET /clientes`, `GET /lanche_receita/<id>` |
+| **cozinha** | `GET /pedidos`, `PUT /pedidos/<id>`, `PUT /pedido/status/<id>`, `POST /vendas`, `GET /vendas/receitas`, `GET /lanche_receita/<id>`, e consulta (só leitura) de `GET /insumos`, `GET /categorias`, `GET /lanche_insumos` |
 | **admin** | tudo, incluindo cadastros, edições, exclusões, estoque (insumos/entradas), pessoas e relatórios |
 | **qualquer logado** | `GET /teste` |
 

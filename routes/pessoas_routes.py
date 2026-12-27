@@ -191,3 +191,32 @@ def deletar_pessoa(id_pessoa):
         return jsonify({"error": str(e)})
     finally:
         db_session.close()
+
+
+@bp.route('/clientes', methods=['GET'])
+@roles_required('garcom', 'admin')
+def listar_clientes():
+    """
+       GET /clientes
+       ---------------------------
+       Lista só os clientes ativos, com id, nome e e-mail (sem CPF nem salário).
+       Usada pelo app do garçom para escolher o cliente da mesa.
+
+       Exemplo de resposta:
+       {
+           "clientes": [
+               {"id_pessoa": 3, "nome_pessoa": "Maria", "email": "maria@gmail.com"}
+           ]
+       }
+    """
+    db_session = local_session()
+    try:
+        pessoas = db_session.execute(select(Pessoa).where(Pessoa.papel == 'cliente')).scalars().all()
+        clientes = [
+            {"id_pessoa": p.id_pessoa, "nome_pessoa": p.nome_pessoa, "email": p.email}
+            for p in pessoas if p.status_pessoa != "Inativo"
+        ]
+        return jsonify({"clientes": clientes}), 200
+    finally:
+        db_session.close()
+

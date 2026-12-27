@@ -319,7 +319,7 @@ def cadastrar_lanche_insumo():
 
 
 @bp.route('/insumos', methods=['GET'])
-@roles_required('admin')
+@roles_required('admin', 'cozinha')
 def listar_insumos():
     """
         GET /insumos
@@ -360,7 +360,7 @@ def listar_insumos():
 
 
 @bp.route('/lanche_insumos', methods=['GET'])
-@roles_required('admin')
+@roles_required('admin', 'cozinha')
 def listar_lanche_insumos():
     """
        GET /lanche_insumos

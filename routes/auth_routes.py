@@ -50,6 +50,8 @@ def login():
 
         # Verifica se o usuário existe e se a senha está correta
         if user and user.check_password_hash(senha):
+            if user.status_pessoa == "Inativo":
+                return jsonify({'msg': 'Usuário inativo'}), 401
             access_token = create_access_token(
                 identity=email,
                 additional_claims={

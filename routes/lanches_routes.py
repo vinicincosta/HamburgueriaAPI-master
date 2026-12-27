@@ -105,7 +105,7 @@ def listar_lanches():
 
 
 @bp.route('/lanche_receita/<int:lanche_id>', methods=['GET'])
-@roles_required('cozinha', 'admin')
+@roles_required('cliente', 'garcom', 'cozinha', 'admin')
 def listar_receita_lanche(lanche_id):
     """
        GET /lanche_receita/<lanche_id>
