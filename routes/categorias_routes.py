@@ -60,7 +60,7 @@ def cadastrar_categoria():
 
 
 @bp.route('/categorias', methods=['GET'])
-@roles_required('admin')
+@roles_required('admin', 'cozinha')
 def listar_categorias():
     """
        GET /categorias

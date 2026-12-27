@@ -20,7 +20,7 @@ bp = Blueprint("vendas", __name__)
 
 
 @bp.route('/vendas', methods=['POST'])
-@roles_required('garcom', 'cozinha', 'admin')
+@roles_required('cliente', 'garcom', 'cozinha', 'admin')
 def cadastrar_venda():
     """
     POST /vendas

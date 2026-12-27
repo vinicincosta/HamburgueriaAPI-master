@@ -13,3 +13,8 @@ services:
       # ./dados (pasta do projeto) <-> /data (dentro do container). O banco fica no seu PC.
       - ./dados:/data
     restart: unless-stopped
+
+# Rede com nome fixo: o web (outro projeto) entra nela e chama a API por http://api:5000
+networks:
+  default:
+    name: hamburgueria
